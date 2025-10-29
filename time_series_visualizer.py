@@ -15,14 +15,13 @@ df = df[
 
 
 def draw_line_plot():
-    plt.figure(figsize = (15,8))
-    plt.plot(df, color = 'red')
-    plt.title('Daily freeCodeCamp Forum Page Views 5/2016-12/2019')
-    plt.xlabel('Date')
-    plt.ylabel('Page Views')
-    plt.show()
-
-
+    
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.plot(df, color='red')
+    ax.set_title('Daily freeCodeCamp Forum Page Views 5/2016-12/2019')
+    ax.set_xlabel('Date')
+    ax.set_ylabel('Page Views')
+    return fig
 
 
 
@@ -44,11 +43,10 @@ def draw_bar_plot():
     df_bar = df_bar[month_order]
 
     # Draw bar plot
-    df_bar.plot(kind = 'bar', figsize = (14,8))
-    plt.xlabel = 'years'
+    fig = df_bar.plot(kind = 'bar', figsize = (12,6), legend = True).figure
+    plt.xlabel = 'Years'
     plt.ylabel = 'Average Views per Month'
     plt.legend(title = 'Months')
-
 
 
 
@@ -65,7 +63,18 @@ def draw_box_plot():
 
     # Draw box plots (using Seaborn)
 
-
+    fig,(ax1,ax2)=plt.subplots(1,2)
+    fig.set_figwidth(25)
+    fig.set_figheight(10)
+    ax1=sns.boxplot('year','value',data=df_box,ax=ax1)
+    ax1.set_title('Year-wise Box Plot (Trend)')
+    ax1.set_xlabel('Year')
+    ax1.set_ylabel('Page Views')
+    ax2=sns.boxplot('month','value',data=df_box,ax=ax2)
+    ax2.set_title('Month-wise Box Plot (Seasonality)')
+    ax2.set_xlabel('Month')
+    ax2.set_ylabel('Page Views')
+    plt.show()
 
 
 
